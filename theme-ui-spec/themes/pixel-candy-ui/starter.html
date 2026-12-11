@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糖果书架 · 像素糖果风 — pixel-candy-ui</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+/* 演示页外壳，不属于主题本体 */
+*{box-sizing:border-box}
+html,body{margin:0}
+/* 单页演示里全局顶栏与阅读头同在，阅读头让位到顶栏下方（真实阅读页无全局顶栏，可用 theme.css 默认 top:0） */
+.pc-read-head{top:62px}
+.pc-hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.pc-hero h1{margin:0;font-size:30px;font-weight:800;line-height:1.3}
+.pc-hero p{margin:8px 0 0;color:var(--muted)}
+.pc-hero-stats{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.pc-stat{font-family:var(--font-mono);font-weight:700}
+.pc-stat b{font-size:26px;font-variant-numeric:tabular-nums}
+.pc-stat span{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.pc-demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pc-h2{font-size:20px;font-weight:800;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.pc-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.pc-night-inner{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media (max-width:720px){.pc-demo-grid,.pc-night-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="pc" data-pc="light" id="app">
+
+  <!-- 顶栏 -->
+  <header class="pc-topbar">
+    <div class="pc-brand pc-px">
+      <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="3" width="6" height="10" fill="#57D9B6"/>
+        <rect x="9" y="3" width="6" height="10" fill="#6FB8F2"/>
+        <rect x="7" y="2" width="2" height="12" fill="#3C5A53"/>
+        <rect x="1" y="3" width="14" height="1" fill="#3C5A53"/>
+        <rect x="1" y="12" width="14" height="1" fill="#3C5A53"/>
+        <rect x="3" y="6" width="3" height="1" fill="#2C3A36"/>
+        <rect x="10" y="6" width="3" height="1" fill="#2C3A36"/>
+        <rect x="3" y="8" width="3" height="1" fill="#2C3A36"/>
+        <rect x="10" y="8" width="3" height="1" fill="#2C3A36"/>
+      </svg>
+      糖果书架
+    </div>
+    <nav class="pc-nav">
+      <a href="#" class="on">首页</a>
+      <a href="#shelf">书架</a>
+      <a href="#read">阅读</a>
+      <a href="#fav">收藏</a>
+    </nav>
+    <div class="pc-topbar-actions">
+      <button class="pc-btn pc-btn--ghost pc-btn--s" id="themeBtn" type="button">🌙 深色</button>
+      <button class="pc-btn pc-btn--s" id="updateBtn" type="button">检查更新</button>
+    </div>
+  </header>
+
+  <!-- 首页 hero -->
+  <section class="pc-section">
+    <div class="pc-page pc-hero pc-pop">
+      <div style="flex:1;min-width:260px">
+        <h1>今天也读一点，<br>糖果味的知识更好消化。</h1>
+        <p>六个分类、六种糖果色。硬阴影和像素图标，都是原创的。</p>
+        <div class="pc-hero-stats">
+          <div class="pc-stat"><b>42</b><span>本周分钟</span></div>
+          <div class="pc-stat"><b>7</b><span>连续天数</span></div>
+          <div class="pc-stat"><b>128</b><span>累计笔记</span></div>
+        </div>
+      </div>
+      <div class="pc-px pc-float" aria-hidden="true">
+        <svg width="120" height="120" viewBox="0 0 16 16">
+          <rect x="2" y="2" width="12" height="11" fill="#FFD36B"/>
+          <rect x="2" y="2" width="12" height="1" fill="#3C5A53"/>
+          <rect x="2" y="12" width="12" height="1" fill="#3C5A53"/>
+          <rect x="2" y="2" width="1" height="11" fill="#3C5A53"/>
+          <rect x="13" y="2" width="1" height="11" fill="#3C5A53"/>
+          <rect x="7" y="2" width="2" height="11" fill="#DFA52C"/>
+          <rect x="4" y="5" width="2" height="2" fill="#2C3A36"/>
+          <rect x="10" y="5" width="2" height="2" fill="#2C3A36"/>
+          <rect x="6" y="9" width="4" height="1" fill="#2C3A36"/>
+          <rect x="5" y="8" width="1" height="1" fill="#2C3A36"/>
+          <rect x="10" y="8" width="1" height="1" fill="#2C3A36"/>
+          <rect x="3" y="14" width="3" height="1" fill="#FF9CB8"/>
+          <rect x="10" y="14" width="3" height="1" fill="#57D9B6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分类卡 -->
+  <section class="pc-section" style="padding-top:0">
+    <div class="pc-page">
+      <h2 class="pc-h2"><span class="pc-dot pc-c-sun"></span>分类 · 固定糖果色</h2>
+      <div class="pc-cat-grid">
+        <div class="pc-card pc-card--hover pc-cat-card pc-c-sun">
+          <div class="pc-cat-icon pc-px"><svg width="24" height="24" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" fill="#2E2545"/><rect x="5" y="4" width="6" height="1" fill="#FFD36B"/><rect x="5" y="7" width="6" height="1" fill="#FFD36B"/><rect x="5" y="10" width="4" height="1" fill="#FFD36B"/></svg></div>
+          <div><h3>文学</h3><p class="pc-sub">12 本 · 340 页</p>
+            <div class="pc-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pc-pct">已读 58%</span></div>
+        </div>
+        <div class="pc-card pc-card--hover pc-cat-card pc-c-sky">
+          <div class="pc-cat-icon pc-px"><svg width="24" height="24" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="3" fill="#2E2545"/><rect x="4" y="5" width="8" height="9" fill="#2E2545"/><rect x="6" y="8" width="4" height="4" fill="#6FB8F2"/></svg></div>
+          <div><h3>科学</h3><p class="pc-sub">8 本 · 260 页</p>
+            <div class="pc-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pc-pct">已读 33%</span></div>
+        </div>
+        <div class="pc-card pc-card--hover pc-cat-card pc-c-mint">
+          <div class="pc-cat-icon pc-px"><svg width="24" height="24" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" fill="#2E2545"/><rect x="7" y="5" width="2" height="4" fill="#57D9B6"/><rect x="7" y="8" width="4" height="2" fill="#57D9B6"/></svg></div>
+          <div><h3>历史</h3><p class="pc-sub">6 本 · 198 页</p>
+            <div class="pc-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            <span class="pc-pct">已读 75%</span></div>
+        </div>
+        <div class="pc-card pc-card--hover pc-cat-card pc-c-grape">
+          <div class="pc-cat-icon pc-px"><svg width="24" height="24" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" fill="#2E2545"/><rect x="5" y="5" width="2" height="2" fill="#A9A0F2"/><rect x="9" y="5" width="2" height="2" fill="#FF9CB8"/><rect x="5" y="9" width="2" height="2" fill="#FFD36B"/><rect x="9" y="9" width="2" height="2" fill="#57D9B6"/></svg></div>
+          <div><h3>艺术</h3><p class="pc-sub">5 本 · 150 页</p>
+            <div class="pc-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pc-pct">已读 25%</span></div>
+        </div>
+        <div class="pc-card pc-card--hover pc-cat-card pc-c-pink">
+          <div class="pc-cat-icon pc-px"><svg width="24" height="24" viewBox="0 0 16 16"><rect x="4" y="4" width="3" height="3" fill="#2E2545"/><rect x="9" y="4" width="3" height="3" fill="#2E2545"/><rect x="3" y="6" width="10" height="3" fill="#2E2545"/><rect x="5" y="9" width="6" height="2" fill="#2E2545"/><rect x="7" y="11" width="2" height="2" fill="#2E2545"/></svg></div>
+          <div><h3>生活</h3><p class="pc-sub">9 本 · 220 页</p>
+            <div class="pc-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pc-pct">已读 42%</span></div>
+        </div>
+        <div class="pc-card pc-card--hover pc-cat-card pc-c-blush">
+          <div class="pc-cat-icon pc-px"><svg width="24" height="24" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" fill="#2E2545"/><rect x="6" y="6" width="4" height="4" fill="#FFC3D4"/><rect x="2" y="6" width="2" height="1" fill="#2E2545"/><rect x="12" y="6" width="2" height="1" fill="#2E2545"/><rect x="2" y="9" width="2" height="1" fill="#2E2545"/><rect x="12" y="9" width="2" height="1" fill="#2E2545"/></svg></div>
+          <div><h3>技术</h3><p class="pc-sub">11 本 · 402 页</p>
+            <div class="pc-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pc-pct">已读 50%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 书架：筛选条 + 内容卡 -->
+  <section class="pc-section" id="shelf" style="padding-top:0">
+    <div class="pc-page">
+      <h2 class="pc-h2"><span class="pc-dot pc-c-sky"></span>书架 · 筛选与内容卡</h2>
+      <div class="pc-filter">
+        <select class="pc-select" aria-label="分类">
+          <option>全部分类</option><option>文学</option><option>科学</option><option>历史</option><option>艺术</option><option>生活</option><option>技术</option>
+        </select>
+        <select class="pc-select" aria-label="状态">
+          <option>全部状态</option><option>在读</option><option>读完</option><option>想读</option>
+        </select>
+        <input class="pc-input" type="search" placeholder="搜索书名、作者、笔记…">
+        <button class="pc-btn pc-btn--s" type="button">搜索</button>
+      </div>
+      <div class="pc-item-grid">
+        <div class="pc-card pc-card--hover pc-item-card pc-c-sun">
+          <h3><span class="pc-dot"></span>给青年小说家的信</h3>
+          <div class="pc-tags"><span class="pc-tag">文学</span><span class="pc-tag">2024</span><span class="pc-tag">在读</span></div>
+          <p class="pc-sub">进度 132 / 240 页 · 笔记 9 条</p>
+        </div>
+        <div class="pc-card pc-card--hover pc-item-card pc-c-sky">
+          <h3><span class="pc-dot"></span>七堂极简物理课</h3>
+          <div class="pc-tags"><span class="pc-tag">科学</span><span class="pc-tag">2023</span><span class="pc-tag">读完</span></div>
+          <p class="pc-sub">进度 88 / 88 页 · 笔记 14 条</p>
+        </div>
+        <div class="pc-card pc-card--hover pc-item-card pc-c-mint">
+          <h3><span class="pc-dot"></span>显微镜下的大明</h3>
+          <div class="pc-tags"><span class="pc-tag">历史</span><span class="pc-tag">2022</span><span class="pc-tag">在读</span></div>
+          <p class="pc-sub">进度 296 / 384 页 · 笔记 21 条</p>
+        </div>
+        <div class="pc-card pc-card--hover pc-item-card pc-c-grape">
+          <h3><span class="pc-dot"></span>艺术的故事</h3>
+          <div class="pc-tags"><span class="pc-tag">艺术</span><span class="pc-tag">2021</span><span class="pc-tag">想读</span></div>
+          <p class="pc-sub">进度 0 / 688 页 · 笔记 0 条</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 阅读页 -->
+  <section id="read" style="padding-bottom:48px">
+    <div class="pc-read-head">
+      <div class="pc-read-head-row">
+        <button class="pc-btn pc-btn--ghost pc-btn--s" type="button">← 返回</button>
+        <span class="pc-read-title">显微镜下的大明 · 第三章</span>
+        <button class="pc-btn pc-btn--ghost pc-btn--s" id="fsMinus" type="button" aria-label="减小字号">A−</button>
+        <button class="pc-btn pc-btn--ghost pc-btn--s" id="fsPlus" type="button" aria-label="增大字号">A+</button>
+      </div>
+      <div class="pc-tabs pc-c-mint">
+        <button type="button">第一章</button>
+        <button type="button">第二章</button>
+        <button type="button" class="on">第三章</button>
+        <button type="button">第四章</button>
+      </div>
+      <div class="pc-progress"><i style="width:62%"></i></div>
+    </div>
+    <article class="pc-read pc-c-mint" id="readBody">
+      <h2><span class="pc-num">03</span>一个县的账本</h2>
+      <p>账本不会说话，但每一笔涂改都在说话。把六县的数字并排放在一起，差异就像滴进清水里的墨，慢慢晕开。</p>
+      <p>读历史最有趣的部分，往往不是结论，而是有人愿意为一个数字较真二十年。这里放一段正文，用来感受 16px 起步、1.8 行高的阅读节奏；右上角 A− / A+ 可以在 13–22px 之间调字号。</p>
+
+      <h2 style="font-size:17px;margin-top:32px"><span class="pc-num" style="width:28px;height:28px;font-size:12px">✓</span>今日打卡 · 选择与状态色</h2>
+      <div class="pc-opt" data-state="correct"><span class="pc-letter">✔</span>晨读 20 分钟（已完成 · 薄荷）</div>
+      <div class="pc-opt" data-state="selected"><span class="pc-letter">B</span>整理 3 条笔记（进行中 · 糖果黄）</div>
+      <div class="pc-opt" data-state="wrong"><span class="pc-letter">✘</span>复盘昨天的摘录（漏掉了 · 粉红）</div>
+      <div class="pc-opt" data-state="dim"><span class="pc-letter">D</span>睡前读 10 页（未开始 · dim）</div>
+
+      <details class="pc-fold">
+        <summary>本章摘要 · 默认收起</summary>
+        <div class="pc-fold-body">虚线分隔 + 胶囊标题。展开后是官方或自己写的摘要、批注与延伸链接；需要自动展开时给 details 加 open 即可。</div>
+      </details>
+    </article>
+  </section>
+
+  <!-- 反馈组件 -->
+  <section class="pc-section" id="fav" style="padding-top:0">
+    <div class="pc-page">
+      <h2 class="pc-h2"><span class="pc-dot pc-c-pink"></span>弹窗 · Toast · 空状态</h2>
+      <div class="pc-demo-grid">
+        <div class="pc-card">
+          <p style="margin:0 0 14px;font-weight:700">按下去试试，都有硬阴影。</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="pc-btn" type="button" onclick="pcToast('已加入收藏夹 ★')">主按钮</button>
+            <button class="pc-btn pc-btn--ghost" type="button" onclick="pcToast('这是一条 Toast')">Ghost</button>
+            <button class="pc-btn pc-btn--pink" type="button" onclick="pcToast('粉色糖果')">粉</button>
+            <button class="pc-btn pc-btn--mint" type="button" onclick="pcToast('薄荷糖果')">薄荷</button>
+            <button class="pc-btn pc-btn--sky" type="button" onclick="pcToast('天蓝糖果')">天蓝</button>
+            <button class="pc-btn pc-btn--grape" type="button" onclick="pcToast('葡萄糖果')">葡萄</button>
+          </div>
+          <p class="pc-note">hover 上浮 1px，active 右下沉 3px、阴影压到 1px；Toast 1.6 秒自动消失。</p>
+        </div>
+        <div class="pc-empty">
+          <span class="pc-empty-icon pc-px" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 16 16" style="margin:0 auto"><rect x="3" y="4" width="10" height="9" fill="#D8E6E1"/><rect x="3" y="4" width="10" height="1" fill="#3C5A53"/><rect x="3" y="12" width="10" height="1" fill="#3C5A53"/><rect x="3" y="4" width="1" height="9" fill="#3C5A53"/><rect x="12" y="4" width="1" height="9" fill="#3C5A53"/><rect x="6" y="7" width="1" height="1" fill="#7B918A"/><rect x="9" y="7" width="1" height="1" fill="#7B918A"/><rect x="6" y="10" width="4" height="1" fill="#7B918A"/></svg>
+          </span>
+          <p>收藏夹还是空的</p>
+          <button class="pc-btn pc-btn--mint" type="button" onclick="pcToast('去书架挑一本吧')">去书架逛逛</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 夜读（深色变体） -->
+  <section class="pc-section pc-dark" data-pc="dark" style="border-top:2px solid var(--line);border-bottom:2px solid var(--line)">
+    <div class="pc-page pc-night-inner">
+      <div>
+        <h2 class="pc-h2" style="margin-bottom:8px">夜读 · 深墨绿变体</h2>
+        <p style="color:var(--muted);margin:0 0 16px">同一套构件只换 token 值：底变深墨绿，描边变浅，糖果色换成暗色版，硬影用近黑。组件一行不改。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pc-tag">DARK</span><span class="pc-tag">#101E1B</span><span class="pc-tag">--shadow-c: #08120F</span>
+        </div>
+      </div>
+      <div class="pc-card pc-item-card pc-c-grape">
+        <h3><span class="pc-dot"></span>正在读 · 艺术的故事</h3>
+        <div class="pc-tags"><span class="pc-tag">艺术</span><span class="pc-tag">62%</span></div>
+        <div class="pc-seg" style="margin-bottom:8px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="pc-sub">睡前 10 页 · 明晚继续</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pc-section">
+    <div class="pc-page" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+      <span style="font-weight:800">糖果书架</span>
+      <span class="pc-tag">主题 · pixel-candy-ui</span>
+      <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted)">原创像素图标 · 零依赖 · 双击即览</span>
+    </div>
+  </footer>
+
+  <!-- 更新弹窗（默认隐藏） -->
+  <div class="pc-overlay" id="updateModal" hidden>
+    <div class="pc-modal" role="dialog" aria-modal="true" aria-label="检查更新">
+      <div class="pc-ribbon"></div>
+      <div class="pc-modal-body">
+        <div class="pc-modal-head">
+          <h3>发现新版本 v1.1</h3>
+          <button class="pc-modal-close" id="modalClose" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="pc-progress" style="margin:0 0 12px"><i style="width:100%"></i></div>
+        <div class="pc-card" style="box-shadow:none;padding:12px;font-family:var(--font-mono);font-size:12px;line-height:1.9">
+          + 新增夜读定时切换<br>+ 笔记支持标签筛选<br>+ 修复进度条在窄屏的溢出
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+          <button class="pc-btn pc-btn--ghost" id="modalLater" type="button">稍后</button>
+          <button class="pc-btn" id="modalOk" type="button">立即更新</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const app=document.getElementById('app');
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  const dark=app.dataset.pc==='dark';
+  app.dataset.pc=dark?'light':'dark';
+  themeBtn.textContent=dark?'🌙 深色':'☀️ 浅色';
+});
+
+let toastTimer;
+function pcToast(msg){
+  document.querySelector('.pc-toast')?.remove();
+  clearTimeout(toastTimer);
+  const t=document.createElement('div');
+  t.className='pc-toast pc-pop';t.textContent=msg;
+  app.appendChild(t);
+  toastTimer=setTimeout(()=>t.remove(),1600);
+}
+
+const modal=document.getElementById('updateModal');
+document.getElementById('updateBtn').addEventListener('click',()=>{modal.hidden=false});
+document.getElementById('modalClose').addEventListener('click',()=>{modal.hidden=true});
+document.getElementById('modalLater').addEventListener('click',()=>{modal.hidden=true});
+document.getElementById('modalOk').addEventListener('click',()=>{modal.hidden=true;pcToast('更新完成 ✔')});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
+
+const readBody=document.getElementById('readBody');
+let fs=16;
+function setFs(v){fs=Math.min(22,Math.max(13,v));readBody.style.setProperty('--fs',fs+'px');readBody.style.fontSize=fs+'px'}
+document.getElementById('fsMinus').addEventListener('click',()=>setFs(fs-1));
+document.getElementById('fsPlus').addEventListener('click',()=>setFs(fs+1));
+</script>
+</body>
+</html>

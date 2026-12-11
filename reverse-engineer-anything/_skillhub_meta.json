@@ -1,0 +1,12 @@
+{
+  "name": "逆向工程任何目标",
+  "installedAt": 1796272016065,
+  "source": "marketplace",
+  "version": "1.1.0",
+  "skillId": "skill_2110982920457535488",
+  "pay_mode": 0,
+  "description_zh": "用 REA 逆向分析原生程序、.NET、Electron/JS、固件、浏览器扩展、APK 等二进制与打包产物，支持反编译、比对版本、还原架构与功能。",
+  "description_en": "Reverse engineer native, managed, Electron/JS, packaged, firmware, and browser targets with REA.",
+  "display_name_en": "Reverse Engineer Anything",
+  "iconSource": "letter:auto"
+}

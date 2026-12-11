@@ -1,0 +1,23 @@
+# DS_Store
+.DS_Store
+**/.DS_Store
+
+# 备份目录（不纳入版本管理）
+*.bak-*/
+*.bak/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+*.swp
