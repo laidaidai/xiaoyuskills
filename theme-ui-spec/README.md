@@ -1,6 +1,6 @@
 # theme-ui-spec
 
-一套可直接落地的 **UI 主题规范库 + 前端布局／交互标准**。既可以当作 Agent Skill（Claude Code、Codex、豆包等）来检索主题、导出设计 token，也可以只拿其中的 `theme.css` 当前端皮肤用。
+一套可直接落地的 **UI 主题规范库 + 前端布局／交互标准**。既可以当作 Agent Skill（Claude Code、Codex 等）来检索主题、导出设计 token，也可以只拿其中的 `theme.css` 当前端皮肤用。
 
 五套成品主题都已带 `SPEC.md`（设计规则）、`theme.css`（零依赖样式）、`starter.html`（可直接双击预览的示例页）。
 
