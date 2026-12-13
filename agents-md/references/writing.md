@@ -1,105 +1,96 @@
-# Writing and maintenance
+# 写入与维护
 
-## Shape the file around decisions
+## 按决策组织文件
 
-For new files, use the selected bundled baseline as the actual starting text.
-It is an exact copy of the author's source document. Fill its Project Entry
-Points / 项目入口 section and preserve the remaining policy wording by default.
-For existing files, supplement in place and preserve unaffected text exactly.
-Keep detailed project information at its existing source and add useful links.
+新建文件时，用选定的内置基线作为实际起始文本——它是作者原文的逐字副本。填好「项目入口」部分，其余政策措辞默认原样保留。已有文件则就地补充，未受影响的文字逐字保留。详细项目信息留在它原本的位置，只补有用的链接。
 
-A documentation index says **where** and **when**:
+文档索引回答的是**看什么、什么时候看**：
 
-| Topic | Document | Read before |
+| 主题 | 文档 | 何时先读 |
 | --- | --- | --- |
-| API compatibility | `docs/api-contract.md` | Changing request or response schemas |
-| Tenant isolation | `docs/security.md` | Modifying data access or authorization |
+| API 兼容性 | `docs/api-contract.md` | 改请求或响应 schema 之前 |
+| 租户隔离 | `docs/security.md` | 改数据访问或授权时 |
 
-These paths are illustrative. Substitute actual paths; do not create documents
-to satisfy a table. Use Markdown links in final output.
+路径只是示意，替换成真实路径；不要为了凑一张表去新建文档。最终输出用 Markdown 链接。
 
-Document commands exactly as supported, including working directory and required
-services/runtime. Link lengthy setup instructions. Do not invent conventional
-commands or label checks a “full gate” without evidence of their scope.
+命令按其实际支持方式记录，含执行目录与所需服务/运行时。冗长的搭建说明用链接。不要发明按惯例存在的命令，也不要给某项检查贴上「完整门禁」的标签，除非有证据说明它的覆盖范围。
 
-Keep additions compact and high signal-to-noise (**zero-fluff rule**): write only verified project facts and concrete rules that actually change agent behavior. Do not repeat the same rule across sections, do not write generic AI common sense or bureaucratic filler, and delete template rows/fields that have no verified content (never leave "None" filler rows). Do not delete or silently rewrite a user's pre-existing custom rules during updates; existing repeated rules in an existing file are candidates for a confirmed cleanup, not silent deletion.
+增补保持紧凑、高信噪比（**零废话原则**）：只写已核实的项目事实与真正能改变 agent 行为的规则。同一条规则不要跨节重复，不要写通用 AI 常识或公文腔，删掉没有已核实内容的模板行/字段（绝不留「无」占位行）。更新时不要删除或悄悄改写用户既有的自定义规则；既有文件里重复的规则是「待确认清理」的候选，不是可以悄悄删掉的东西。
 
-## Reuse contract
+## 预算与排序
 
-- Keep baseline paragraphs and table cells verbatim outside project placeholders,
-  unless the user confirms a specific adaptation. Use the matching translation
-  rather than translating existing English or Chinese wording again.
-- Add project-specific exceptions immediately beside the affected rule or in a
-  clearly scoped addition. If an exception changes policy, confirm it first.
-- List proposed deletions with the exact clause, evidence of inapplicability,
-  and the effect of removal. Group them into one short confirmation round.
-- An explicit request to remove a named rule or a previously accepted change
-  already counts as confirmation; do not ask again.
-- If the user does not answer, retain the rule and complete independent additions.
-  If importing a baseline clause would contradict target policy, retain target
-  policy and hold that baseline clause pending resolution; report the omission.
-- Filling placeholders, removing the template's editing instructions, omitting
-  empty placeholder-only rows, and correcting a verified command/path are ordinary
-  adaptation. They do not need rule-deletion confirmation. Report unestablished
-  project facts separately instead of inventing content.
-- When tests or commands are absent, report that fact accurately. Never fabricate
-  a check to fill a row. With no project-specific facts, preserve the policy
-  baseline and omit empty project scaffolding.
+`AGENTS.md` 是每次都进上下文的文件，篇幅就是遵守率。
 
-## Update without erasing intent
+- **上限：25 条规则、60 行**（不含标题空行与代码块）。超出时按顺序处理：合并同主题条款 → 把细节迁到被链接的文档 → 删掉已失效内容。不得为了压行数删掉已核实的事实或安全条款。
+- **排序：**「工作原则」里最容易被违反的三条放最前。规则越长、越靠后，被忽略的概率越高，这不是排版偏好。
+- **增量补齐，不重写：** 新增依赖、命令或目录时，只在对应小节追加一行并更新相关链接；不要因为一次小改动重排全文。每次只补该补的，diff 应该小到能一眼看完。
+- 项目变大（多包、多入口）时，优先把细节挪进 `docs/` 并留链接，保持根文件在预算内。
 
-Classify existing content before editing:
+## 让每条规则可判定
 
-- **Current policy/custom guidance:** preserve wording and scope. Lack of code
-  evidence does not invalidate policy, including unfamiliar rules.
-- **Project facts:** recheck and patch stale facts against current evidence.
-- **Apparently obsolete rules:** propose removal with evidence and wait for
-  confirmation. Correct stale factual paths/commands directly when unambiguous.
-- **Conflicting/uncertain material:** investigate, ask when material, and keep
-  unresolved portions unchanged while completing independent edits.
+规则只有在 agent 动手那一刻能判断「自己是不是正要违规」时才会生效。把每条规则写成二元测试，而不是价值主张。两到三行放得下时，三部分都写：
 
-Preserve headings and formatting where useful. Do not introduce managed-section
-markers, replace an entire matching heading, or force a template onto a custom
-file. Reorganize when requested while preserving policy, original expressions,
-and unrelated work. A generic cleanup request does not authorize rule deletion.
-A familiar heading does not make its body disposable.
+- **判据：** 能得出是/否的问题——「删掉这句，用户还能完成这个任务吗？」而不是「保持简洁」「重视体验」。
+- **反例：** 一个具体的字符串、路径或命令，正是当前错误的样子。让规则去模式匹配，而不是要求临场判断。
+- **自检：** agent 动手前问自己的那一个句子，措辞要让错误答案一眼可见。
 
-Re-read targets before applying edits if they could have changed during
-discovery. Preserve concurrent changes; inspect the final diff. Never use
-`git reset`, `clean`, or `stash` to simplify document editing.
+形容词、愿景和口号（「高质量发展」「保持简洁」「极致体验」）不是规则：它们无法被违反，因此不会被遵守。要么转成判据，要么不写。每条规则保持简短；一条原则需要一整段才能解释清楚时，它属于被链接的文档，不属于 `AGENTS.md`。
 
-If no material update is needed, leave the file untouched. Do not add timestamps,
-reorder sections, or create cosmetic churn on repeated runs.
+这条只约束你自己写的内容。既有文件里如果是不可判定的价值陈述，不要悄悄改写——把它们列为「措辞可收紧为判据 + 反例」的候选，和其它规则改写一样等确认。
 
-## Scope and compatibility
+## 复用契约
 
-- Shared rules belong at root; local differences belong in the relevant scope.
-  Do not replicate the baseline in every package. Keep detailed policies in
-  existing authoritative documents; link them with a "when to read" cue. Do not
-  manufacture a rule hierarchy, memory directory, tracking file, check command,
-  or parallel documentation system.
-- Resolve links from each output file. Package guidance may need `../../docs/`
-  links to root contracts.
-- Do not edit parent, global, or sibling guidance for package-only requests.
-- Hosts load instructions differently. Do not promise identical discovery or
-  precedence for every agent.
-- Preserve independent `CLAUDE.md` content. The author's seed documents prefer
-  a compatibility entrypoint; that preference is not a universal rule. Do not
-  replace a tool-specific file with a one-line pointer.
-- Resolve actual maintained targets for symlinks or active overrides. Report
-  what is loaded versus what was changed when relevant.
+- 除项目占位符外，基线段落与表格单元保持逐字不变，除非用户确认了具体适配。已有英文或中文措辞直接用对应译文，不要重新翻译一遍。
+- 项目专属例外紧挨着受影响的规则写，或写进作用范围明确的新增小节。例外若改变政策，先确认。
+- 列出拟删除项时给出原文条款、不适用的证据、以及删掉后的影响，合并成一轮简短确认。
+- 用户明确要求删掉某条具名规则，或之前已接受过某项改动，都算确认，不要再问。
+- 用户不回答时，保留该规则并完成独立的增补。导入某条基线条款会与目标政策冲突时，保留目标政策、挂起该条款并报告这次省略。
+- 填占位符、删掉模板里的编辑说明、省略只有占位的空行、修正已核实的命令/路径，都属于常规适配，不需要「删规则」确认。未确立的项目事实单独报告，不要编内容。
+- 没有测试或命令时如实报告。绝不为了填满一行而编造检查。没有项目专属事实时，保留政策基线，省略空的项目骨架。
 
-## Review and delivery
+## 更新时不抹掉意图
 
-Trace facts to sources or answers. Ensure no inference became policy merely
-through confident wording. Compare retained paragraphs to the selected baseline
-or original target. Check each substantive deletion/rewrite against an explicit
-answer. Check paths, case, command definitions, scope, and placeholder cleanup.
+改之前先给既有内容分类：
 
-Do not run project setup/tests just to validate documentation. If applicable
-policy or the user requires execution, inspect commands and authorization first.
-Report execution separately from definition checks. An environment failure
-does not prove the documented command is wrong.
+- **现行政策 / 自定义指导：** 保留措辞与作用范围。缺少代码证据不能否定政策，包括你不熟悉的规则。
+- **项目事实：** 对照当前证据复核并修过时项。
+- **看起来已过时的规则：** 带证据提出删除建议，等确认。无歧义的过时路径/命令直接修正。
+- **冲突或不确定的内容：** 查清，重要时提问；未解决的部分保持原样，同时完成独立改动。
 
-Summarize files, consequential facts, preferences, and unknown/unverified items.
-A research report, transcript, or evidence sidecar is not a default output.
+有用的标题与格式保留。不要引入托管区块标记，不要整段替换同名标题，不要把模板硬套到自定义文件上。用户要求重排时可以重排，但保留政策、原有表述与无关工作。笼统的「清理一下」不授权删除规则。标题眼熟不代表内容可以丢。
+
+如果目标在勘察期间可能被改动，落笔前重读。保留并发改动，检查最终 diff。绝不用 `git reset`、`clean`、`stash` 来图省事。
+
+没有实质更新就不动文件。不要加时间戳、重排章节，或为了重复运行制造表面改动。
+
+## 作用范围与兼容
+
+- 共享规则放根级；局部差异放相应作用域。不要在每个包里复制一份基线。详细政策留在既有的权威文档里，用「何时先读」的提示链接过去。不要凭空造规则层级、记忆目录、追踪文件、检查命令或平行文档体系。
+- 链接从每个输出文件出发解析。包级指引可能需要 `../../docs/` 指回根级契约。
+- 只处理某个包的请求，不要去改上级、全局或同级指引。
+- 各宿主的加载方式不同。不要承诺所有 agent 有一致的发现顺序与优先级。
+- `AGENTS.md` 是唯一入口：不新建 `CLAUDE.md`，也不把工具专属文件改写成一行指针。已有 `CLAUDE.md` 时原样保留其内容（可能是用户自己的），只在报告里提一句它存在，不合并、不同步维护两套。
+- 软链或生效中的 override，要先确认实际维护的目标。相关时报告「实际被加载的是什么」与「改动的是什么」。
+
+## 基线体检（审计模式）
+
+审计不是逐条挑错，而是回答「这份文件落后当前基线多少」。先跑 `scripts/lint_agents_md.py`，再人工比对这些项：
+
+| 检查项 | 不合格时的处置建议 |
+| --- | --- |
+| 四节齐全（项目入口 / 工作原则 / 安全边界 / 验证与维护） | 补节；缺「先定位再读取」或「只读边界与动态日志分离」属强制条款缺失 |
+| 有界面与交付时，含判据 + 反例 + 自检 | 把旧的价值句改写成判据式，不要新增一条并排 |
+| ≤25 条、≤60 行 | 先合并同主题，再把细节迁到被链接的文档 |
+| 长期记录指向 `progress.txt` 或既有路径 | 补指向；已有 `progress.txt` 超 150 行则建议压缩 |
+| 无「本项目私有 Gotchas」、无空占位行 | 动态内容移入 `progress.txt`，占位行直接删 |
+| 无旧版措辞（「靠视觉层级自解释」「禁堆教学段落」「6 条要点」等） | 标注为待迁移条款，给替换后的句子示例 |
+
+报告按「缺什么 → 改成什么」列，不直接改文件；用户确认后按增补模式执行。
+
+## 评审与交付
+
+事实要追到来源或用户回答。不要让推断仅凭自信措辞就变成政策。保留的段落与选定基线或原目标逐段对比。每一处实质删除/改写都对照明确的回答核对。检查路径、大小写、命令定义、作用范围与占位符清理。
+
+不要为了验证文档去跑项目搭建或测试。适用政策或用户要求执行时，先核对命令与授权。执行结果与定义核对分开报告；环境失败不能证明文档里的命令是错的。
+
+总结改动的文件、有影响的事实、采用的偏好，以及未知或未核实项。调研报告、逐字稿或证据附件不是默认产出。

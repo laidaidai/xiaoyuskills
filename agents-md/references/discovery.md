@@ -1,85 +1,54 @@
-# Evidence-led discovery
+# 以证据为先的项目勘察
 
-## Read in useful layers
+## 分层读取
 
-1. **Scope and policy:** applicable `AGENTS.md`, overrides, relevant `CLAUDE.md`,
-   contribution rules, worktree status, and package boundaries.
-2. **Entrypoints:** README, manifests, workspace configuration, runtime version
-   files, task runners, build configuration, and CI definitions.
-3. **Intent and contracts:** architecture/design docs, ADRs, specifications,
-   schemas, compatibility commitments, security/data rules, and runbooks.
-4. **Implementation:** entrypoints, important callers, public interfaces, tests,
-   and generated-file headers. Trace enough to verify the specific boundary
-   or responsibility you plan to document.
+1. **范围与政策：** 适用的 `AGENTS.md`、override、相关的 `CLAUDE.md`、贡献规则、工作区状态与包边界。
+2. **入口：** README、清单文件、工作区配置、运行时版本文件、任务运行器、构建配置与 CI 定义。
+3. **意图与契约：** 架构/设计文档、ADR、规格说明、schema、兼容性承诺、安全与数据规则、运行手册。
+4. **实现：** 入口、重要调用方、公开接口、测试与生成文件头。追到足以核实你准备写入的边界或职责即可。
 
-Prefer `rg --files --hidden` with explicit exclusions or a host search tool;
-respect ignored paths. Include relevant hidden folders such as `.github` and
-existing rule folders without opening credential stores. Avoid unbounded
-recursive content dumps. Report inaccessible or skipped areas rather than
-asserting they do not exist.
+优先用 `rg --files --hidden` 加明确排除项，或用宿主的搜索工具；尊重被忽略的路径。可以包含 `.github`、既有规则目录等相关的隐藏目录，但不要打开凭证库。避免无边界地递归倾倒内容。无法访问或跳过的区域要如实报告，不要断言它们不存在。
 
-Do not read `.env` values, keys, credentials, database dumps, customer data, or
-production logs. Obtain configuration **names and setup-document paths** from
-public schemas or clearly sanitized examples. A suggestive filename does not
-prove contents are sanitized. Read linked external material only when needed
-and within the task's authorization.
+不要读取 `.env` 的值、密钥、凭证、数据库转储、客户数据或生产日志。配置的**名称与配置文档路径**从公开 schema 或明确脱敏的示例里取；文件名看起来像脱敏示例，不能证明内容已脱敏。只在需要且在本任务授权范围内读取外链资料。
 
-## What to discover
+## 该查什么
 
-| Information | Useful evidence | What not to infer |
+| 信息 | 有用证据 | 不要据此推断 |
 | --- | --- | --- |
-| Purpose/non-goals | README, product specification, accepted design decisions | Roadmap from folder names |
-| Module responsibilities | Workspace manifests, exports, routes, callers | Every folder is a service |
-| Runtime/package manager | Version files, manifests, CI, lockfile identity | A lockfile settles competing managers |
-| Commands | Task definitions, scripts, CI steps and working directories | Conventional test/lint/build scripts exist |
-| Product/data guarantees | Accepted specs, ADRs, schema contracts, explicit policy | Implementation equals intended policy |
-| Generated/read-only paths | Generator config, file headers, documented ownership | All ignored files are generated or disposable |
-| Verification | Test config, scripts, CI jobs and service setup | A full gate exists because tests exist |
-| Durable records | Existing logs and their maintenance policy | Every project needs a memory folder |
-| Preferences | Applicable instructions and user answers | Commit history authorizes future pushes |
+| 目的 / 非目标 | README、产品规格、已被接受的设计决定 | 从目录名推路线图 |
+| 模块职责 | 工作区清单、导出、路由、调用方 | 每个目录都是一个服务 |
+| 运行时 / 包管理器 | 版本文件、清单、CI、lockfile 归属 | 一个 lockfile 就定下竞争中的管理器 |
+| 命令 | 任务定义、脚本、CI 步骤与执行目录 | 按惯例一定有 test/lint/build 脚本 |
+| 产品 / 数据保证 | 已接受的规格、ADR、schema 契约、明确政策 | 实现等于预期政策 |
+| 生成 / 只读路径 | 生成器配置、文件头、有记录的归属 | 被忽略的文件都是生成或可丢弃的 |
+| 验证 | 测试配置、脚本、CI job 与服务装配 | 有测试就等于有完整门禁 |
+| 长期记录 | 既有日志及其维护约定 | 每个项目都需要一个记忆目录 |
+| 偏好 | 适用指令与用户回答 | 提交历史授权未来的推送 |
 
-Lockfile names and relevant headers can identify tools; do not load entire
-lockfiles. Inspect CI reusable workflows, matrices, environment, services, and
-conditions when they affect the command. A CI command requiring secrets or
-containers may not be a local quick check.
+lockfile 名称与相关文件头可以帮助识别工具；不要整份加载 lockfile。当 CI 的复用工作流、矩阵、环境、服务与条件影响命令时，去查它们。需要密钥或容器的 CI 命令，未必能当本地快速检查用。
 
-Each command record captures purpose, exact invocation, working directory,
-runtime/tool requirements, required local services/configuration, and source.
-Omit unsupported rows. Without an aggregated quick/full gate, list relevant
-existing checks without inventing an aggregate command.
+每条命令记录要抓住：用途、准确调用、执行目录、运行时/工具要求、所需本地服务或配置，以及来源。不支持的行直接省略。没有聚合的快速/完整门禁时，列出既有的相关检查，不要发明一个聚合命令。
 
-## Facts, intent, and conflicts
+## 事实、意图与冲突
 
-Do not impose “code always wins” or “all documents always win.”
+不要套用「代码永远赢」或「文档永远赢」。
 
-- **Executable now:** scripts/configuration define available commands. If a
-  README names a deleted script and its replacement is unambiguous, correct
-  the command and report stale documentation.
-- **Must remain true:** applicable policy and accepted decisions define intended
-  guarantees. Violating implementation is drift, not permission to weaken them.
-- **Document authority:** use explicit declarations, accepted/superseded status,
-  and scope. Modification time or an ADR filename alone does not prove authority.
-  Unresolved material conflicts need a focused question.
-- **User preference:** preserve established choices; ask for missing preferences.
-  A generic template does not outrank project agreements.
+- **当前可执行：** 脚本与配置定义可用的命令。README 写了一个已删除的脚本、且替换项明确时，直接改命令并报告文档过期。
+- **必须持续成立：** 适用政策与已接受的决定定义预期保证。实现违反是漂移，不构成削弱它们的许可。
+- **文档权威性：** 看明确声明、已接受/已废止状态与作用范围。修改时间或 ADR 文件名本身都不能证明权威。尚未解决的实质冲突，要提一个聚焦的问题。
+- **用户偏好：** 保留已确立的选择；缺失的偏好去问。通用模板不高于项目约定。
 
-Illustrative working records, not facts about the target:
+以下是工作记录示例，不是关于目标项目的事实：
 
-| Candidate | Evidence | Action |
+| 候选 | 证据 | 动作 |
 | --- | --- | --- |
-| `pnpm check` at root | Manifest scripts.check and CI job | Write verified definition; no execution claim |
-| Preserve invoice IDs | Accepted data contract and legacy migration | Link contract before schema edits |
-| npm or pnpm | Competing lockfiles, CI and docs disagree | Inspect scope; ask if still unresolved |
-| Always create a commit | Some past commits by an agent | Unsupported authorization; omit |
+| 根目录的 `pnpm check` | 清单里的 scripts.check 与 CI job | 写入已核实的定义；不作执行声明 |
+| 保留发票 ID | 已接受的数据契约与历史迁移 | 改 schema 前先链接契约 |
+| npm 还是 pnpm | 竞争的 lockfile、CI 与文档互相矛盾 | 查作用范围；仍未解决就提问 |
+| 总是创建提交 | 过去有 agent 提交过几次 | 授权不成立；略去 |
 
-## Monorepos and unusual projects
+## Monorepo 与特殊项目
 
-Start with workspace declarations and scoped guidance. Root instructions cover
-shared contracts and cross-package checks; local files cover actual differences.
-Do not create a file per package just because the package exists. A package-only
-request does not authorize rewriting parent or sibling guidance.
+从工作区声明与范围内指令起步。根指令覆盖共享契约与跨包检查；局部文件覆盖实际差异。不要因为某个包存在就给它建一份文件。只针对某个包的请求，不授权改写上级或同级指令。
 
-For non-code projects, discover the real authoring, review, rendering, data, or
-export workflow. For empty projects, use established purpose and agreements.
-For large projects, prioritize relevant entrypoints and important boundaries;
-report consequential unexplored areas.
+非代码项目要查真实的写作、评审、渲染、数据或导出流程。空项目用已确立的目的与约定。大型项目优先看相关入口与重要边界，并报告有影响但未勘察的区域。

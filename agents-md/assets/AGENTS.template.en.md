@@ -21,7 +21,7 @@ Replace brackets with verified facts, **remove this instruction line and any emp
 ## Working Principles
 
 - **Locate before reading:** Narrow scope via search or layout first, read only task-relevant slices, never scan unrelated dirs or the full repo; keep only key lines or summaries from logs/output and reuse reads.
-- **Clarify assumptions first:** State tradeoffs and ask when uncertain instead of silently guessing; make routine, reversible small edits directly.
+- **Ask before acting:** Ask whenever uncertainty would change the outcome—ambiguous requirements, new dependencies, schema or API changes, deleting or overwriting existing content, publishing or spending. Offer 2–3 concrete options, recommended one first, each stating its consequence; wait for the choice. Look up what you can (files, config, dependencies, docs) instead of asking; make reversible small edits directly. Counter-example: reading "optimize it" as "rewrite the page" and doing it.
 - **Minimum change:** Touch only necessary code; no unrequested abstractions, config, drive-by refactoring, or deleting pre-existing dead code; reuse existing architecture and proven solutions.
 - **Cut the noise, redesign if needed:** Remove redundant slogans, explanatory text, and secondary labels; if the interface or content is incomprehensible without them, the layout itself is the problem—redesign it directly.
 - **Three-way experience:** Every change must improve user experience, developer experience, and AI Agent experience together; none may regress and existing functionality must keep working.

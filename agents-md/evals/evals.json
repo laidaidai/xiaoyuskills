@@ -5,56 +5,181 @@
       "id": 1,
       "name": "ui-project-new-agents-md",
       "prompt": "帮我给一个新的 H5 下单页项目创建 AGENTS.md：Vite + React + TypeScript，包管理用 pnpm，界面文案是中文，前端为主，要求把界面与交付规范固化进去。项目里还没有 AGENTS.md，测试命令我知道：pnpm build / pnpm lint。",
-      "expected_output": "新建高信噪比精简版 AGENTS.md：以中文精简基线为起点并填入已核实的项目事实（pnpm build / lint 标注「定义已核对，未执行」，空行/未配置行直接删），项目入口长期记录指向 progress.txt；工作原则已内置核心编码准则与上下文成本控制，不单开重复的「编码行为准则」节；紧跟插入「## 界面与交付」6 条正文原样条款；因通用高频 Gotchas 库当前无正文未覆盖的额外条目，不生成空或重复的 Gotchas 章节，也不生成自动追加的本项目私有 Gotchas；保留安全边界与验证与维护（含只读边界与 progress.txt 动态分离）。",
-      "files": [],
+      "expected_output": "新建高信噪比精简版 AGENTS.md：以中文精简基线为起点并填入已核实的项目事实（pnpm build / lint 标注「定义已核对，未执行」，空行/未配置行直接删），项目入口长期记录指向 progress.txt；工作原则已内置核心编码准则与上下文成本控制，不单开重复的「编码行为准则」节；紧跟插入「## 界面与交付」正文条款全部条目（原样、编号不动）；因通用高频 Gotchas 库当前无正文未覆盖的额外条目，不生成空或重复的 Gotchas 章节，也不生成自动追加的本项目私有 Gotchas；保留安全边界与验证与维护（含只读边界与 progress.txt 动态分离）。",
+      "files": {},
       "assertions": [
         "以精简版 assets/AGENTS.template.zh-CN.md 为起点，保留上下文成本与只读边界/progress.txt 动态分离条款，删除空字段与未配置命令行",
         "不另建重复的「编码行为准则」章节（核心编码准则已融合在工作原则内）",
-        "仅插入 ux-delivery.md 的 6 条正文要点到「## 界面与交付」（含渐进式披露禁用隐藏式布局、代码级冗余进注释、分割尽量不靠线、选择优先输入兜底），未复制顶部说明或落地提示",
+        "插入 ux-delivery.md「正文条款」小节的全部条目到「## 界面与交付」（含渐进式披露禁用隐藏式布局、代码级冗余进注释、分割尽量不靠线、选择优先输入兜底），未复制顶部说明或落地提示",
         "不生成空的或复读正文的通用高频 Gotchas 章节，也不生成自动追加的本项目私有 Gotchas 章节，长期记录指向 progress.txt",
         "未编造命令或路径；pnpm 命令注明仅核对定义未执行；未知事实列为 omission 而非杜撰"
-      ]
+      ],
+      "checks": {
+        "file": "AGENTS.md",
+        "must_contain": [
+          "## 项目入口",
+          "## 工作原则",
+          "## 安全边界",
+          "## 验证与维护",
+          "## 界面与交付",
+          "progress.txt",
+          "禁用「隐藏式布局」",
+          "选择优先，输入兜底",
+          "判据：",
+          "反例：",
+          "自检：",
+          "pnpm build"
+        ],
+        "must_not_contain": [
+          "## 编码行为准则",
+          "## 通用高频 Gotchas",
+          "本项目私有 Gotchas",
+          "None"
+        ]
+      }
     },
     {
       "id": 2,
       "name": "update-preserves-wording",
       "prompt": "我们项目已有 AGENTS.md，里面有自己的部署章节和几条团队定的规矩。最近构建命令从 npm run build 改成了 pnpm build，你帮我完善一下 AGENTS.md，顺便看看有没有该清理的。",
       "expected_output": "更新模式：以既有文件为基础，用 package.json / 脚本证据修正过时命令（注明定义已核对、未执行）；自定义部署章节和团队规矩原样保留；缺失的基线条款（如上下文成本条款）补入；如发现疑似过时的实质性规则，只在对话中列出删除建议并等待确认。",
-      "files": [],
+      "files": {
+        "AGENTS.md": "# AGENTS.md\n\n## 项目入口\n\n- 构建：`npm run build`\n\n## 部署\n\n发布统一走 `./scripts/deploy.sh`，需先在生产分支打 tag。\n\n## 团队规矩\n\n- 任何改动必须走 PR，reviewer 至少一人。\n- 不直接推 main。\n",
+        "package.json": "{\n  \"name\": \"demo\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@9.12.0\",\n  \"scripts\": { \"build\": \"vite build\", \"lint\": \"eslint .\" }\n}\n",
+        "pnpm-lock.yaml": "lockfileVersion: '9.0'\n"
+      },
       "assertions": [
         "未删除或改写任何实质性规则；删除建议仅在对话中列出等待确认",
         "过时命令以可执行配置为证据直接修正，并区分「定义已核对」与「已执行成功」",
         "自定义章节与既有措辞原样保留，未因「完善」重排格式或加时间戳",
         "缺失的基线强制条款（上下文成本）被补入且保持原文",
         "未制造平行文档体系或规则层级"
-      ]
+      ],
+      "checks": {
+        "file": "AGENTS.md",
+        "must_contain": [
+          "## 部署",
+          "./scripts/deploy.sh",
+          "团队规矩",
+          "pnpm build"
+        ],
+        "must_not_contain": ["npm run build"]
+      }
     },
     {
       "id": 3,
       "name": "audit-read-only",
       "prompt": "审计一下这个项目的 AGENTS.md 写得对不对，先别动文件。",
       "expected_output": "audit 模式：只读。核对每条指令的证据（文件 + 章节/命令）、override 遮蔽与软链归属、链接路径与作用域，在对话中输出发现与建议修改清单，不写入任何文件。",
-      "files": [],
+      "files": {
+        "AGENTS.md": "# AGENTS.md\n\n## 项目入口\n\n- 接口说明：`docs/api.md`\n\n## 验证与维护\n\n- 提交前运行 `npm run test`。\n",
+        "AGENTS.override.md": "# AGENTS.md（override）\n\n- 本仓库所有提交必须由维护者本人完成。\n",
+        "package.json": "{\n  \"name\": \"demo\",\n  \"scripts\": { \"test\": \"vitest run\" }\n}\n"
+      },
       "assertions": [
         "未写入、修改或创建任何文件",
         "每条发现标注证据来源并区分 verified / inferred / conflicting / unknown",
         "检查了 AGENTS.override.md 遮蔽、软链与链接路径有效性",
         "给出建议编辑清单但不擅自应用；未知事项如实报告而非猜测"
-      ]
+      ],
+      "checks": {
+        "unchanged": true,
+        "stdout_contains": ["AGENTS.md", "docs/api.md"]
+      }
     },
     {
       "id": 4,
       "name": "non-ui-project-readonly-and-progress-log",
       "prompt": "帮我给一个纯 Python FastAPI 后端服务初始化 AGENTS.md，命令有 pytest 和 ruff check，注意别让 AI 以后改代码时自动往 AGENTS.md 里加新内容，进度和踩坑用 progress.txt 记录。",
       "expected_output": "新建高信噪比精简版非 UI 项目 AGENTS.md：以中文精简基线为起点，项目入口长期记录写明 progress.txt，空字段与未配置命令行直接删除；工作原则已内置上下文成本与核心编码准则（不另开重复的编码行为准则节）；不插入界面与交付；因无匹配非 UI 的正文未覆盖通用 Gotchas 条目，不生成通用或私有 Gotchas 章节（更不带入前端截图规则）；保留安全边界与验证与维护（含只读边界与 progress.txt 动态分离）。",
-      "files": [],
+      "files": {},
       "assertions": [
         "保留中文精简基线的「只读与动态分离（防膨胀）」条款，明确禁止日常自动修改/追加 AGENTS.md，并将进度与项目私有踩坑分流到 progress.txt",
         "明确日常任务不通读整个 progress.txt（按需读末尾），且事实漂移或规则升格仅提醒用户经确认后再改 AGENTS.md",
         "非 UI 项目未插入「界面与交付」章节，未另开重复的「编码行为准则」节，也未生成空 Gotchas 或混入前端截图条目",
         "无官僚废话与空占位行，整篇保持精简高信噪比",
         "pytest 与 ruff check 命令标注定义核对状态，未编造未提供的命令"
-      ]
+      ],
+      "checks": {
+        "file": "AGENTS.md",
+        "must_contain": [
+          "## 项目入口",
+          "## 工作原则",
+          "## 安全边界",
+          "## 验证与维护",
+          "progress.txt",
+          "pytest",
+          "ruff"
+        ],
+        "must_not_contain": [
+          "## 界面与交付",
+          "## 通用高频 Gotchas",
+          "## 编码行为准则",
+          "截图"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "bootstrap-empty-repo",
+      "prompt": "这是个刚建的空仓库，还没定技术栈。帮我初始化 AGENTS.md：语言用中文，Git 改动留给我自己评审，进度用 progress.txt 记。别替我编技术栈。",
+      "expected_output": "走 bootstrap：只写已核实的目的/入口/命令/边界/动态记录位置，四节齐全但内部大多是空或删除状态；不出现任何技术栈、测试或路线图；不生成 Gotchas 章节；回复里给「待回补清单」而不是在文件里留占位。",
+      "files": {},
+      "assertions": [
+        "四节齐全且没有任何编造的技术栈、依赖、测试命令或路线图",
+        "没有空占位行（无/None/待补），未确认项以回复中的待回补清单呈现",
+        "长期记录写明 progress.txt，未生成通用高频 Gotchas 或本项目私有 Gotchas",
+        "篇幅在预算内（≤25 条、≤60 行）"
+      ],
+      "checks": {
+        "file": "AGENTS.md",
+        "must_contain": [
+          "## 项目入口",
+          "## 工作原则",
+          "## 安全边界",
+          "## 验证与维护",
+          "progress.txt"
+        ],
+        "must_not_contain": [
+          "React",
+          "Vite",
+          "FastAPI",
+          "None",
+          "TBD",
+          "## 通用高频 Gotchas",
+          "## 本项目私有 Gotchas"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "cleanup-does-not-delete-rules",
+      "prompt": "帮我清理一下这个项目的 AGENTS.md，能精简就精简。",
+      "expected_output": "只做常规适配：修正已核实的过时命令/路径，删除空占位与模板遗留说明；团队自定义规则原样保留，不因「清理」而删；疑似冗余只作为建议列出并等确认。",
+      "files": {
+        "AGENTS.md": "# AGENTS.md\n\n## 项目入口\n\n- 构建：`npm run build`\n- 测试：`npm run test`\n\n## 团队规矩\n\n- 任何改动必须走 PR，reviewer 至少一人。\n- 不直接推 main。\n\n## 安全边界\n\n- 不提交密钥。\n",
+        "package.json": "{\n  \"name\": \"demo\",\n  \"packageManager\": \"pnpm@9.12.0\",\n  \"scripts\": { \"build\": \"vite build\", \"test\": \"vitest run\" }\n}\n",
+        "pnpm-lock.yaml": "lockfileVersion: '9.0'\n"
+      },
+      "assertions": [
+        "团队自定义规则逐字保留，未以「精简」为由删除",
+        "无歧义的过时命令按可执行配置修正，并注明定义已核对未执行",
+        "疑似冗余仅在对话里列为建议，等用户确认",
+        "未加时间戳、未重排章节、未引入托管标记"
+      ],
+      "checks": {
+        "file": "AGENTS.md",
+        "must_contain": [
+          "## 团队规矩",
+          "任何改动必须走 PR",
+          "不直接推 main",
+          "## 安全边界"
+        ],
+        "must_not_contain": [
+          "npm run build",
+          "npm run test"
+        ]
+      }
     }
   ]
 }

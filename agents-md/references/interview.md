@@ -1,70 +1,64 @@
-# A short, adaptive interview
+# 简短、按需调整的提问
 
-Close gaps; do not administer a fixed questionnaire. Read the project first,
-reuse current-task answers and durable policy, and ask only what changes the
-document you will write.
+补空白，不做固定问卷。先读项目，复用当前任务的回答与长期政策，只问那些会改变你要写的文档的问题。
 
-## Choose the next round
+## 用选项卡提问
 
-Prioritize **material conflicts → hidden constraints → missing preferences**.
-Usually ask up to three questions at once. Group related choices to reduce
-effort. Offer a recommendation and concrete alternatives. Ask more rounds only
-when answers expose another material decision. A well-documented update may
-need no questions.
+默认且唯一的形态是**选项卡**：用宿主的提问工具（按钮式选项），一次调用把本轮问题全部发出，用户点选即可，不要让用户逐条打字。
 
-Open with evidence: “I found the commands in the manifest and CI and the API
-contract in the design docs. These remaining choices affect the instructions.”
-Do not ask the user to repeat the stack or list files you can read.
+- 每题 2–4 个具体选项，**推荐项放第一位**，并在选项说明里写清「选了会怎样」与代价；题干一句话，只交代作答必需的背景（已查到的事实），不重复选项里已有的信息。
+- 每题只处理一个决策点。多选必须显式标注，其余一律单选。
+- **只有「答案会改变文件内容」的题才发问**。技术栈、目录、已有命令、既有规范这类能自己查的，一律不问。提问数控制在 1–5 题，超过说明你在拿空白问题消耗用户。
+- 用户作答后再进入下一轮；前置条件尚未确定的问题留到下一轮，不要混进本轮。
+- 宿主确实没有选项卡工具时，退回编号列表，每项仍标出推荐项；不得写成「你想怎么做？」这种开放式问句。
+- 生成文件里的「先问再动手」条款用的就是这套问法。两处必须一致：不允许一边要求给选项、一边又允许开放式提问。
 
-Interview in the user's language. Document language is a separate choice.
-Existing language is a good proposed default; preserve it on updates unless
-translation is requested.
+## 首次建立：默认一轮（≤5 题）
 
-## Question bank
+新建 `AGENTS.md` 时，先勘察完再一次性发这一轮，不要分多轮追问。
 
-Select questions; do not ask this table from top to bottom.
+**已确立的偏好直接跳过**，并在开场一句话说明：「你的语言和 Git 习惯我沿用上次的，这轮只问验证与界面两项。」固定题目不是仪式，答案稳定就少问一题。
 
-| When unresolved | Ask | Recommended starting point |
+1. **文件语言**：中文 / 英文 / 沿用现有文档语言（推荐）。
+2. **验证强度**：沿用基线「按改动风险选择检查」（推荐）/ 项目有更严格的现行门禁（需说明）。
+3. **Git 协作**：改动留给你评审（推荐）/ 走既有的提交或 PR 流程 / 只改文件、完全不碰版本控制。
+4. **界面与交付**：仅当项目是前端、小程序、App、H5 时问——固化界面与交付规范（推荐）/ 不固化，只保留通用基线。
+5. **动态记录**：`progress.txt` 按上限滚动（推荐）/ 用仓库既有的记录路径 / 不记录动态进度。
+
+选项说明要写成后果，不是形容词。例如第 1 题：「中文：你读和维护更省力；英文：方便对外分享与英文协作者。」
+
+空项目（刚初始化、还没有源码）也走这一轮，但只写能核实的内容，见 `SKILL.md` 的 bootstrap 模式。
+
+## 后续轮次
+
+只在上一轮答案暴露出新的实质决策时才继续。优先级：**实质冲突 → 隐藏约束 → 缺失偏好**。
+
+开场先摆证据：「命令我在清单和 CI 里找到了，API 契约在设计文档里。剩下这几个选择会影响指令怎么写。」不要让用户重复技术栈，也不要让他列你能自己读的文件。
+
+用用户的语言提问；文档语言是另一个选择项。既有语言是好的默认提案，更新时保留它，除非用户要求翻译。
+
+## 问题库
+
+按需挑选，不要从上到下把这张表问一遍。
+
+| 尚未确定时 | 问 | 推荐起点 |
 | --- | --- | --- |
-| First setup: language | “Which language should AGENTS.md use, and should replies use the same language?” | Existing doc language for the file; user's language for replies |
-| First setup: baseline | “The baseline uses independent routine choices, checks proportional to risk, and specific authorization for external actions. Any exceptions for this project?” | Keep original clauses unless exceptions are specified |
-| First setup: verification | “The baseline selects checks by change risk. Keep that, or does this project require a stricter existing policy?” | Preserve target policy; otherwise keep baseline wording |
-| First setup: Git | “Leave changes for review, or follow an established commit/PR workflow? Which workflow?” | Leave changes for review; reuse specific existing authorization |
-| Command conflict | “CI uses pnpm but the guide says npm. Is this a scope difference, or is one the current standard?” | Explain evidence; do not guess between valid alternatives |
-| Hidden product rules | “Which compatibility, data, or product guarantees must survive even if code suggests an easier change?” | Ask for undocumented invariants or their governing document |
-| Authority conflict | “These documents disagree about this behavior. Which is authoritative here?” | Show the specific disagreement and sources |
-| Dependency/API policy | “Are there project-specific limits on dependencies, public API changes, or migrations?” | Preserve architecture; avoid invented blanket approval rules |
-| Durable records relevant | “Should lasting decisions go into an existing ADR or decision log? Which one?” | Reuse existing records; create none by default |
-| Paid/remote tests | “Which checks run locally and which need a separately authorized environment?” | Document prerequisites; do not run external tests during discovery |
-| Monorepo scope unclear | “Is this guidance for the current package or the whole repository?” | Current package when invoked there; otherwise requested root |
-| Compatibility requested | “Retain tool-specific instructions separately, or add a compatibility entrypoint?” | Preserve existing content and loading semantics |
-| Long custom instructions | “Patch stale facts in place, or reorganize while retaining policy?” | Patch unless reorganization is already requested |
-| A rule seems inapplicable | “This exact clause appears unnecessary because of this evidence. Keep it, or remove it for this project?” | Retain until the specific deletion is confirmed |
+| 命令冲突 | 「CI 用 pnpm，指南写 npm。是作用域差异，还是其中一个才是现行标准？」 | 摆出证据；不要在都合理的选项之间瞎猜 |
+| 隐藏的产品规则 | 「哪些兼容性、数据或产品保证，即使代码显示能更省事也必须守住？」 | 追问未写进文档的不变量或它所属的文档 |
+| 权威冲突 | 「这几份文档对这个行为的说法不一致。这里以哪个为准？」 | 指出具体分歧与出处 |
+| 依赖 / API 政策 | 「依赖、公开 API 变更或迁移上，有没有项目专属的限制？」 | 保留架构；不要发明一刀切的审批规则 |
+| 相关长期记录 | 「长期决定要进既有 ADR 或决策日志吗？哪一个？」 | 复用既有记录；默认不新建 |
+| 付费 / 远程测试 | 「哪些检查在本地跑，哪些需要单独授权的环境？」 | 写清前置条件；勘察阶段不跑外部测试 |
+| Monorepo 范围不清 | 「这份指令是给当前这个包，还是整个仓库？」 | 在该包内调用就针对当前包；否则按请求的根 |
+| 长篇幅自定义指令 | 「就地修过时事实，还是保留政策的前提下重排？」 | 就地打补丁，除非已要求重排 |
+| 某条规则似乎不适用 | 「这条因为某个证据看下来没必要。保留，还是在本项目删掉？」 | 保留，直到具体删除被确认 |
+| 动态记录膨胀 | 「进度记录已经到上限，压成阶段结论+未决项，还是归档旧内容？」 | 压缩，保留可复现坑点与未决项 |
 
-## Example first-time preference round
+## 精确使用答案
 
-Adapt this Chinese example only when its preferences remain unresolved:
-
-1. “AGENTS.md 用中文还是英文？现有文档以英文为主，我建议文件用英文、与你沟通用中文。”
-2. “底稿默认常规可逆改动自行推进、按风险验证、提交和对外操作沿用具体授权。这些原文是否保留？有例外我会单独补充。”
-3. “有没有代码里看不出的产品、兼容性或数据约束需要补充？我会优先链接已有文档。”
-
-Ask hidden domain constraints separately when the project suggests they matter.
-Do not force users to invent constraints for trivial projects.
-
-## Use answers precisely
-
-- Persist preferences only when intended for future project work. A one-time
-  request does not become permanent policy.
-- “Be proactive” does not authorize future production deployment, spending,
-  destructive changes, or broad external disclosure.
-- “Push this completed document” authorizes that task; it does not imply an
-  automatic-push preference for future tasks.
-- Reuse established answers unless scope or consequences change.
-- With a required answer missing, finish independent work and report the
-  specific decision. Preserve disputed existing text. Hold changes that would
-  be materially misleading without the answer.
-- If optional preferences are skipped or the user requests no questions, keep
-  conventions and baseline wording, omit unconfirmed additions, and explain
-  defaults actually used. Retain rules proposed for deletion until confirmed.
-  Never record silence as consent.
+- 只有打算用于未来项目工作时，才把偏好落成长期政策。一次性请求不自动变成永久规则。
+- 「主动一点」不授权未来的生产部署、花钱、破坏性改动或大范围对外披露。
+- 「把这份写好的文档推上去」只授权这一件事，不等于未来任务自动推送。
+- 复用已确立的回答，除非范围或后果变了。
+- 关键答案缺失时，先完成独立部分并报告那个具体决策；有争议的现有文字保持原样；没有答案就会明显误导的改动先挂起。
+- 可选偏好被跳过、或用户要求不要提问时，沿用既有约定与基线措辞，略去未确认的增补，并说明实际用了哪些默认值。拟删除的规则等确认后再删。绝不把沉默记成同意。
