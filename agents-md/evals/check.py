@@ -27,6 +27,12 @@ check('中文基线融合上下文成本、核心编码准则与两条用户硬�
 check('两条基线都要求「不确定先问、给选项、不猜」',
       all(k in zh for k in ('先问再动手', '2–3 个具体选项', '反例')) and
       all(k in en for k in ('Ask before acting', '2–3 concrete options', 'Counter-example')))
+
+def rule_line(text, key):
+    return next((l for l in text.splitlines() if l.startswith('- **') and key in l), '')
+check('两条用户硬规则带判据，不是口号',
+      all('判据' in rule_line(zh, k) for k in ('删多余、重设计', '三方体验')) and
+      all('Test:' in rule_line(en, k) for k in ('Cut the noise', 'Three-way experience')))
 check('中文基线含只读边界与 progress.txt 动态分离', all(k in zh for k in (
     '只读与动态分离（防膨胀）', '一律禁止自动修改或追加', 'progress.txt', '按需读取末尾最近记录', '只在回复末尾提醒用户')))
 check('英文基线精简四节且 ≤42 行（防废话膨胀）',
@@ -110,6 +116,10 @@ check('evals 用例名称唯一且有 files 映射', len({c.get('name') for c in
       and all(isinstance(c.get('files', {}), dict) for c in cases))
 check('evals/run.py 存在且 dry-run 可用（结构层）', (root / 'evals/run.py').exists()
       and 'must_contain' in (root / 'evals/run.py').read_text(encoding='utf-8'))
+check('两条基线含「重复即规格」归并条款',
+      '重复即规格' in zh and 'Repetition is a spec' in en)
+check('重复规格有归并指针与沉淀提问（不抄清单）',
+      '重复规格只写指针' in wm and '规格在多处重复' in iv and '唯一来源' in iv)
 
 print(f"\n{len(fails)} failed" if fails else "\nall checks passed")
 sys.exit(1 if fails else 0)

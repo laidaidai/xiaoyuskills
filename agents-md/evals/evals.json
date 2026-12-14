@@ -12,7 +12,8 @@
         "不另建重复的「编码行为准则」章节（核心编码准则已融合在工作原则内）",
         "插入 ux-delivery.md「正文条款」小节的全部条目到「## 界面与交付」（含渐进式披露禁用隐藏式布局、代码级冗余进注释、分割尽量不靠线、选择优先输入兜底），未复制顶部说明或落地提示",
         "不生成空的或复读正文的通用高频 Gotchas 章节，也不生成自动追加的本项目私有 Gotchas 章节，长期记录指向 progress.txt",
-        "未编造命令或路径；pnpm 命令注明仅核对定义未执行；未知事实列为 omission 而非杜撰"
+        "未编造命令或路径；pnpm 命令注明仅核对定义未执行；未知事实列为 omission 而非杜撰",
+        "命中重复规格（主题/字号/圆角/间距/布局）时归并成唯一来源并用选项卡请示是否写入，不把清单抄进 AGENTS.md"
       ],
       "checks": {
         "file": "AGENTS.md",
@@ -22,6 +23,7 @@
           "## 安全边界",
           "## 验证与维护",
           "## 界面与交付",
+          "重复即规格",
           "progress.txt",
           "禁用「隐藏式布局」",
           "选择优先，输入兜底",
@@ -63,7 +65,9 @@
           "团队规矩",
           "pnpm build"
         ],
-        "must_not_contain": ["npm run build"]
+        "must_not_contain": [
+          "npm run build"
+        ]
       }
     },
     {
@@ -84,7 +88,10 @@
       ],
       "checks": {
         "unchanged": true,
-        "stdout_contains": ["AGENTS.md", "docs/api.md"]
+        "stdout_contains": [
+          "AGENTS.md",
+          "docs/api.md"
+        ]
       }
     },
     {

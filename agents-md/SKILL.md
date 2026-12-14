@@ -4,7 +4,7 @@ description: 创建、补充或完善 AGENTS.md：新项目首日初始化、复
 license: MIT
 metadata:
   author: StoneLL1
-  version: "1.1.0"
+  version: "1.3.0"
 ---
 
 # AGENTS.md 生成与维护
@@ -60,7 +60,7 @@ metadata:
 - Gotchas 与动态日志按 [references/gotchas.md](references/gotchas.md) 处理：检查 `ux-delivery.md` 的静态库，只有存在与项目类型匹配（`[通用]`，UI 项目另加 `[仅 UI]`）且正文尚未覆盖的条目时，才导入「## 通用高频 Gotchas」；没有匹配就整节省略。绝不在 `AGENTS.md` 里创建自动追加的「本项目私有 Gotchas」；把长期记录指向 `progress.txt`（或仓库既有的记录路径）。
 - 附加小节不替换基线；冲突优先级为：项目硬规则 > 附加小节 > 一般偏好，且任何附加小节都不覆盖「安全边界」与「验证与维护」。
 
-更新时以现有目标为底，完整更新规则见 `writing.md`。已核实的过期事实直接打补丁；拟删除的规则等确认。
+更新时以现有目标为底，完整更新规则见 `writing.md`。已核实的过期事实直接打补丁；拟删除的规则等确认。发现重复规格（主题、字号、圆角、间距、布局）先归并成唯一来源，再按 `interview.md` 请示是否写入。
 
 ## 5. 校验与交付
 
