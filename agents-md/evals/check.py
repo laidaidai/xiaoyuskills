@@ -60,6 +60,8 @@ check('ux-delivery 含选择优先输入兜底', all(k in ux for k in (
     '选择优先，输入兜底', '省市区级联', '快捷项', '步进器', 'one-time-code', '安全例外')))
 check('ux-delivery 含分割尽量不靠线规范', all(k in ux for k in (
     '分割尽量不靠线', '留白分割', '面块分割', '虚线', '斑马纹', '控件状态')))
+check('ux-delivery 只给判据与模式，规格交项目定',
+      '只给判据与模式' in ux and '例：' in ux and '≤5 平铺' not in ux)
 check('ux-delivery 冗余判定建立在代码层面', all(k in ux for k in ('代码层面', '代码注释', '不只在截图里')))
 
 wm = (root / 'references/writing.md').read_text(encoding='utf-8')

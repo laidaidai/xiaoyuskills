@@ -4,7 +4,7 @@ description: 创建、补充或完善 AGENTS.md：新项目首日初始化、复
 license: MIT
 metadata:
   author: StoneLL1
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # AGENTS.md 生成与维护
